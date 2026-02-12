@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎉 Grand Birthday Celebration</title>
+  <meta name="description" content="A spectacular celebrity-style birthday surprise celebration. An unforgettable digital experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating Balloons Container -->
+  <div id="balloons-container" class="balloons-container"></div>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" class="music-toggle" aria-label="Toggle Music">
+    <span class="music-icon">🔇</span>
+  </button>
+
+  <!-- Name Customization Modal -->
+  <div id="name-modal" class="name-modal">
+    <div class="name-modal-content">
+      <h2>✨ Personalize the Celebration ✨</h2>
+      <p>Enter the birthday star's name:</p>
+      <input type="text" id="name-input" placeholder="Enter name..." maxlength="30" />
+      <button id="name-submit" class="btn-glow">Let's Celebrate! 🎉</button>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 1: LANDING ============ -->
+  <section id="landing" class="section landing-section">
+    <div class="spotlight-overlay"></div>
+    <div class="particles" id="landing-particles"></div>
+    <div class="landing-content">
+      <h1 class="landing-title">
+        <span class="emoji-bounce">🎉</span>
+        <span class="glow-text gradient-text">Welcome to the Grand Birthday Celebration</span>
+        <span class="emoji-bounce">🎉</span>
+      </h1>
+      <p class="landing-subtitle fade-up">A Special Surprise for Someone Truly Amazing.</p>
+      <div class="countdown-container fade-up" id="countdown">
+        <div class="countdown-item">
+          <span class="countdown-value" id="countdown-hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-value" id="countdown-minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-value" id="countdown-seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <button id="enter-btn" class="btn-glow fade-up">Enter the Celebration 🚀</button>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2: HERO / CELEBRITY STAGE ============ -->
+  <section id="hero" class="section hero-section">
+    <div class="stage-curtain left-curtain"></div>
+    <div class="stage-curtain right-curtain"></div>
+    <div class="spotlight spotlight-left"></div>
+    <div class="spotlight spotlight-right"></div>
+    <div class="spotlight spotlight-center"></div>
+    <div class="sparkles" id="hero-sparkles"></div>
+    <div class="hero-content">
+      <p class="hero-intro">Tonight, we celebrate a star…</p>
+      <h2 class="hero-name gradient-text" id="hero-name">Your Friend 🌟</h2>
+      <div class="star-rating">
+        <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+      </div>
+    </div>
+    <div id="confetti-canvas-hero"></div>
+  </section>
+
+  <!-- ============ SECTION 3: 3D CAKE ============ -->
+  <section id="cake-section" class="section cake-section">
+    <div class="particles" id="cake-particles"></div>
+    <h2 class="section-title gradient-text fade-up">🎂 The Birthday Cake 🎂</h2>
+    <p class="section-subtitle fade-up">Click the cake to light it up!</p>
+    <div class="cake-wrapper fade-up" id="cake-wrapper">
+      <div class="cake-3d" id="cake">
+        <!-- Candles -->
+        <div class="candles">
+          <div class="candle"><div class="flame" id="flame-1"></div></div>
+          <div class="candle"><div class="flame" id="flame-2"></div></div>
+          <div class="candle"><div class="flame" id="flame-3"></div></div>
+          <div class="candle"><div class="flame" id="flame-4"></div></div>
+          <div class="candle"><div class="flame" id="flame-5"></div></div>
+        </div>
+        <!-- Cake layers -->
+        <div class="cake-layer cake-top">
+          <div class="cake-drip"></div>
+          <div class="cake-drip"></div>
+          <div class="cake-drip"></div>
+          <div class="cake-drip"></div>
+          <div class="cake-drip"></div>
+        </div>
+        <div class="cake-layer cake-middle">
+          <div class="cake-decoration">🍓</div>
+          <div class="cake-decoration">🍰</div>
+          <div class="cake-decoration">🍓</div>
+          <div class="cake-decoration">🍰</div>
+        </div>
+        <div class="cake-layer cake-bottom">
+          <div class="cake-decoration">✨</div>
+          <div class="cake-decoration">💫</div>
+          <div class="cake-decoration">✨</div>
+          <div class="cake-decoration">💫</div>
+          <div class="cake-decoration">✨</div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+      <div class="cake-glow"></div>
+    </div>
+    <p class="wish-text" id="wish-text">Make a Wish! ✨</p>
+    <div id="confetti-canvas-cake"></div>
+  </section>
+
+  <!-- ============ SECTION 4: PHOTO GALLERY ============ -->
+  <section id="gallery" class="section gallery-section">
+    <h2 class="section-title gradient-text fade-up">Memories That Make You Smile 📸</h2>
+    <p class="section-subtitle fade-up">Hover over the photos to relive beautiful moments</p>
+    <div class="gallery-grid fade-up" id="gallery-grid">
+      <!-- Gallery items will be populated by JS, but here are placeholders -->
+      <div class="gallery-item" data-index="0">
+        <div class="gallery-placeholder">
+          <span>📷</span>
+          <p>Memory #1</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="1">
+        <div class="gallery-placeholder">
+          <span>📷</span>
+          <p>Memory #2</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="2">
+        <div class="gallery-placeholder">
+          <span>📷</span>
+          <p>Memory #3</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="3">
+        <div class="gallery-placeholder">
+          <span>📷</span>
+          <p>Memory #4</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="4">
+        <div class="gallery-placeholder">
+          <span>📷</span>
+          <p>Memory #5</p>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="5">
+        <div class="gallery-placeholder">
+          <span>📷</span>
+          <p>Memory #6</p>
+        </div>
+      </div>
+    </div>
+    <p class="gallery-hint fade-up">💡 Replace the placeholders with real photos in the code!</p>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev">❮</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next">❯</button>
+    <div class="lightbox-content" id="lightbox-content"></div>
+  </div>
+
+  <!-- ============ SECTION 5: SPECIAL MESSAGE ============ -->
+  <section id="message" class="section message-section">
+    <div class="particles" id="message-particles"></div>
+    <h2 class="section-title gradient-text fade-up">💌 A Special Message 💌</h2>
+    <div class="glass-card fade-up">
+      <div class="glass-card-inner">
+        <p class="message-text">
+          You are not just a friend, you are a beautiful chapter in my life.<br /><br />
+          May this year bring you success, happiness, and everything you dream of.<br /><br />
+          <strong class="gradient-text">Happy Birthday Superstar! 🎉</strong>
+        </p>
+        <div class="message-signature">— With all my love ❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6: GRAND FINALE ============ -->
+  <section id="finale" class="section finale-section">
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="finale-content">
+      <h2 class="finale-text" id="finale-text"></h2>
+      <p class="finale-sub fade-up">🌟 You deserve the world and more 🌟</p>
+      <button id="celebrate-again" class="btn-glow fade-up">Celebrate Again 🎊</button>
+    </div>
+  </section>
+
+  <!-- Background Music (Birthday tune - using a simple oscillator-based tune) -->
+  <audio id="bg-music" loop preload="auto">
+    <!-- We'll generate music via Web Audio API instead -->
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
