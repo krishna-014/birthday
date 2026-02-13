@@ -7,10 +7,7 @@
   'use strict';
 
   // ============ GLOBALS ============
-  let birthdayName = 'Your Friend';
-  let musicPlaying = false;
-  let audioCtx = null;
-  let musicInterval = null;
+  let birthdayName = 'ANJALI';
 
   // ============ DOM READY ============
   document.addEventListener('DOMContentLoaded', init);
@@ -20,64 +17,45 @@
     document.body.classList.add('loaded');
 
     // Initialize all modules
-    setupNameModal();
+    // Name is hardcoded — no modal needed
     setupCountdown();
     setupBalloons();
     setupParticles();
     setupSparkles();
     setupCake();
+    setupGiftBox(); // New Gift Box Feature
     setupEnterButton();
     setupScrollReveal();
     setupLightbox();
     setupFinale();
     setupCelebrateAgain();
-    setupMusicToggle();
   }
 
-  // ============ NAME MODAL ============
-  function setupNameModal() {
-    const modal = document.getElementById('name-modal');
-    const input = document.getElementById('name-input');
-    const submitBtn = document.getElementById('name-submit');
+  // Name is hardcoded to ANJALI — no modal needed
+  window._birthdayName = 'ANJALI';
 
-    if (!modal || !submitBtn || !input) return;
+  // ============ GIFT BOX INTERACTION ============
+  function setupGiftBox() {
+    const giftBox = document.getElementById('gift-box');
+    const specialSong = document.getElementById('special-song');
 
-    function handleSubmit() {
-      const name = input.value.trim();
-      if (name.length > 0) {
-        birthdayName = name;
-      }
-      // Update all name references
-      updateName(birthdayName);
-      // Hide modal with animation
-      modal.style.animation = 'fadeOut 0.5s ease forwards';
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.style.animation = '';
-        // Launch a confetti burst to celebrate
-        launchConfetti(40);
-      }, 450);
-    }
+    if (!giftBox) return;
 
-    submitBtn.addEventListener('click', handleSubmit);
+    giftBox.addEventListener('click', () => {
+      // Only trigger if not already opened
+      if (!giftBox.classList.contains('opened')) {
+        giftBox.classList.add('opened');
 
-    // Also allow Enter key
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        handleSubmit();
+        // Launch confetti burst
+        launchConfetti(80);
+
+        // Play special song if not already playing
+        if (specialSong && specialSong.paused) {
+          specialSong.volume = 1.0;
+          specialSong.play().catch(e => console.log("Audio play failed:", e));
+        }
       }
     });
-  }
-
-  function updateName(name) {
-    // Update hero name
-    const heroName = document.getElementById('hero-name');
-    if (heroName) {
-      heroName.textContent = name + ' 🌟';
-    }
-    // Update finale text (will be typed out)
-    // Store for later use by typewriter
-    window._birthdayName = name;
   }
 
   // ============ ENTER BUTTON (Landing → Hero) ============
@@ -87,8 +65,17 @@
 
     enterBtn.addEventListener('click', () => {
       const heroSection = document.getElementById('hero');
+      const specialSong = document.getElementById('special-song');
+
       if (heroSection) {
         heroSection.scrollIntoView({ behavior: 'smooth' });
+
+        // Play song immediately on enter
+        if (specialSong) {
+          specialSong.volume = 1.0;
+          specialSong.play().catch(e => console.log("Enter button audio play failed:", e));
+        }
+
         // Trigger curtain open after a short delay
         setTimeout(() => {
           heroSection.classList.add('curtains-open');
@@ -379,7 +366,7 @@
     if (!finaleText) return;
 
     const name = window._birthdayName || birthdayName;
-    const message = `Happy Birthday, ${name}! 🎂🎉 Wishing you a year filled with magic, love, and endless joy!`;
+    const message = `Happy Birthday, My Dearest Friend ${name}! 🎂🎉 Wishing you a year filled with magic, love, and endless joy!`;
 
     // Typewriter effect
     typeWriter(finaleText, message, 50);
@@ -607,136 +594,7 @@
     });
   }
 
-  // ============ BACKGROUND MUSIC (Web Audio API) ============
-  function setupMusicToggle() {
-    const toggle = document.getElementById('music-toggle');
-    const icon = toggle ? toggle.querySelector('.music-icon') : null;
-    if (!toggle || !icon) return;
 
-    toggle.addEventListener('click', () => {
-      if (!musicPlaying) {
-        startMusic();
-        icon.textContent = '🔊';
-        toggle.classList.add('playing');
-        musicPlaying = true;
-      } else {
-        stopMusic();
-        icon.textContent = '🔇';
-        toggle.classList.remove('playing');
-        musicPlaying = false;
-      }
-    });
-  }
-
-  function startMusic() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-
-    // Play a simple birthday melody loop
-    const tempo = 280; // ms per note
-    // Happy Birthday melody (frequencies in Hz)
-    const melody = [
-      // Happy Birthday to you
-      { freq: 262, dur: 0.75 }, // C
-      { freq: 262, dur: 0.25 }, // C
-      { freq: 294, dur: 1 },    // D
-      { freq: 262, dur: 1 },    // C
-      { freq: 349, dur: 1 },    // F
-      { freq: 330, dur: 2 },    // E
-      // Happy Birthday to you
-      { freq: 262, dur: 0.75 }, // C
-      { freq: 262, dur: 0.25 }, // C
-      { freq: 294, dur: 1 },    // D
-      { freq: 262, dur: 1 },    // C
-      { freq: 392, dur: 1 },    // G
-      { freq: 349, dur: 2 },    // F
-      // Happy Birthday dear ...
-      { freq: 262, dur: 0.75 }, // C
-      { freq: 262, dur: 0.25 }, // C
-      { freq: 523, dur: 1 },    // C5
-      { freq: 440, dur: 1 },    // A
-      { freq: 349, dur: 1 },    // F
-      { freq: 330, dur: 1 },    // E
-      { freq: 294, dur: 1 },    // D
-      // Happy Birthday to you
-      { freq: 466, dur: 0.75 }, // Bb
-      { freq: 466, dur: 0.25 }, // Bb
-      { freq: 440, dur: 1 },    // A
-      { freq: 349, dur: 1 },    // F
-      { freq: 392, dur: 1 },    // G
-      { freq: 349, dur: 2 },    // F
-      // Rest
-      { freq: 0, dur: 1 },
-    ];
-
-    function playMelody() {
-      let time = audioCtx.currentTime + 0.1;
-
-      melody.forEach(note => {
-        const duration = note.dur * tempo / 1000;
-
-        if (note.freq > 0) {
-          // Create oscillator
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(note.freq, time);
-
-          // Envelope
-          gain.gain.setValueAtTime(0, time);
-          gain.gain.linearRampToValueAtTime(0.15, time + 0.05);
-          gain.gain.setValueAtTime(0.15, time + duration * 0.7);
-          gain.gain.linearRampToValueAtTime(0, time + duration);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start(time);
-          osc.stop(time + duration + 0.01);
-
-          // Add a softer harmonic for richness
-          const osc2 = audioCtx.createOscillator();
-          const gain2 = audioCtx.createGain();
-          osc2.type = 'triangle';
-          osc2.frequency.setValueAtTime(note.freq * 2, time);
-          gain2.gain.setValueAtTime(0, time);
-          gain2.gain.linearRampToValueAtTime(0.04, time + 0.05);
-          gain2.gain.linearRampToValueAtTime(0, time + duration);
-          osc2.connect(gain2);
-          gain2.connect(audioCtx.destination);
-          osc2.start(time);
-          osc2.stop(time + duration + 0.01);
-        }
-
-        time += duration;
-      });
-
-      // Return total duration so we know when to loop
-      const totalDuration = melody.reduce((acc, n) => acc + n.dur * tempo / 1000, 0);
-      return totalDuration;
-    }
-
-    const totalDuration = playMelody();
-    // Loop the melody
-    musicInterval = setInterval(() => {
-      if (musicPlaying) {
-        playMelody();
-      }
-    }, totalDuration * 1000);
-  }
-
-  function stopMusic() {
-    if (musicInterval) {
-      clearInterval(musicInterval);
-      musicInterval = null;
-    }
-    if (audioCtx) {
-      audioCtx.close();
-      audioCtx = null;
-    }
-  }
 
   // ============ INJECT fadeOut KEYFRAMES ============
   // (needed for modal closing animation)

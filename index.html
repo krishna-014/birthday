@@ -1,33 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🎉 Grand Birthday Celebration</title>
-  <meta name="description" content="A spectacular celebrity-style birthday surprise celebration. An unforgettable digital experience." />
+  <meta name="description"
+    content="A spectacular celebrity-style birthday surprise celebration. An unforgettable digital experience." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <!-- Floating Balloons Container -->
   <div id="balloons-container" class="balloons-container"></div>
 
-  <!-- Music Toggle -->
-  <button id="music-toggle" class="music-toggle" aria-label="Toggle Music">
-    <span class="music-icon">🔇</span>
-  </button>
 
-  <!-- Name Customization Modal -->
-  <div id="name-modal" class="name-modal">
-    <div class="name-modal-content">
-      <h2>✨ Personalize the Celebration ✨</h2>
-      <p>Enter the birthday star's name:</p>
-      <input type="text" id="name-input" placeholder="Enter name..." maxlength="30" />
-      <button id="name-submit" class="btn-glow">Let's Celebrate! 🎉</button>
-    </div>
-  </div>
 
   <!-- ============ SECTION 1: LANDING ============ -->
   <section id="landing" class="section landing-section">
@@ -39,7 +31,7 @@
         <span class="glow-text gradient-text">Welcome to the Grand Birthday Celebration</span>
         <span class="emoji-bounce">🎉</span>
       </h1>
-      <p class="landing-subtitle fade-up">A Special Surprise for Someone Truly Amazing.</p>
+      <p class="landing-subtitle fade-up">A Special Surprise for My Dearest Friend ANJALI ✨</p>
       <div class="countdown-container fade-up" id="countdown">
         <div class="countdown-item">
           <span class="countdown-value" id="countdown-hours">00</span>
@@ -70,7 +62,7 @@
     <div class="sparkles" id="hero-sparkles"></div>
     <div class="hero-content">
       <p class="hero-intro">Tonight, we celebrate a star…</p>
-      <h2 class="hero-name gradient-text" id="hero-name">Your Friend 🌟</h2>
+      <h2 class="hero-name gradient-text" id="hero-name">MY DEAREST FRIEND ANJALI 🌟</h2>
       <div class="star-rating">
         <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
       </div>
@@ -87,11 +79,21 @@
       <div class="cake-3d" id="cake">
         <!-- Candles -->
         <div class="candles">
-          <div class="candle"><div class="flame" id="flame-1"></div></div>
-          <div class="candle"><div class="flame" id="flame-2"></div></div>
-          <div class="candle"><div class="flame" id="flame-3"></div></div>
-          <div class="candle"><div class="flame" id="flame-4"></div></div>
-          <div class="candle"><div class="flame" id="flame-5"></div></div>
+          <div class="candle">
+            <div class="flame" id="flame-1"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame-2"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame-3"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame-4"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame-5"></div>
+          </div>
         </div>
         <!-- Cake layers -->
         <div class="cake-layer cake-top">
@@ -125,47 +127,25 @@
   <!-- ============ SECTION 4: PHOTO GALLERY ============ -->
   <section id="gallery" class="section gallery-section">
     <h2 class="section-title gradient-text fade-up">Memories That Make You Smile 📸</h2>
-    <p class="section-subtitle fade-up">Hover over the photos to relive beautiful moments</p>
+    <p class="section-subtitle fade-up">The memories between us</p>
     <div class="gallery-grid fade-up" id="gallery-grid">
       <!-- Gallery items will be populated by JS, but here are placeholders -->
       <div class="gallery-item" data-index="0">
-        <div class="gallery-placeholder">
-          <span>📷</span>
-          <p>Memory #1</p>
-        </div>
+        <img src="images/memory1.jpg" alt="Beautiful memory with Anjali" />
       </div>
       <div class="gallery-item" data-index="1">
-        <div class="gallery-placeholder">
-          <span>📷</span>
-          <p>Memory #2</p>
-        </div>
+        <img src="images/memory2.jpg" alt="Fun selfie with Anjali" />
       </div>
       <div class="gallery-item" data-index="2">
-        <div class="gallery-placeholder">
-          <span>📷</span>
-          <p>Memory #3</p>
-        </div>
+        <img src="images/memory3.jpg" alt="Lovely memory with Anjali" />
       </div>
       <div class="gallery-item" data-index="3">
-        <div class="gallery-placeholder">
-          <span>📷</span>
-          <p>Memory #4</p>
-        </div>
+        <img src="images/memory4.jpg" alt="Beautiful photo of Anjali" />
       </div>
       <div class="gallery-item" data-index="4">
-        <div class="gallery-placeholder">
-          <span>📷</span>
-          <p>Memory #5</p>
-        </div>
-      </div>
-      <div class="gallery-item" data-index="5">
-        <div class="gallery-placeholder">
-          <span>📷</span>
-          <p>Memory #6</p>
-        </div>
+        <img src="images/memory5.jpg" alt="Stunning photo of Anjali" />
       </div>
     </div>
-    <p class="gallery-hint fade-up">💡 Replace the placeholders with real photos in the code!</p>
   </section>
 
   <!-- Lightbox -->
@@ -180,16 +160,51 @@
   <section id="message" class="section message-section">
     <div class="particles" id="message-particles"></div>
     <h2 class="section-title gradient-text fade-up">💌 A Special Message 💌</h2>
-    <div class="glass-card fade-up">
-      <div class="glass-card-inner">
-        <p class="message-text">
-          You are not just a friend, you are a beautiful chapter in my life.<br /><br />
-          May this year bring you success, happiness, and everything you dream of.<br /><br />
-          <strong class="gradient-text">Happy Birthday Superstar! 🎉</strong>
-        </p>
-        <div class="message-signature">— With all my love ❤️</div>
+    <!-- Gift Box Wrapper -->
+    <div class="gift-box-container fade-up" id="gift-box">
+
+      <!-- The Gift Lid (Initially Visible) -->
+      <div class="gift-lid" id="gift-lid">
+        <div class="gift-bow">
+          <div class="bow-loop left-loop"></div>
+          <div class="bow-loop right-loop"></div>
+          <div class="bow-center"></div>
+        </div>
+        <div class="gift-ribbon-vertical"></div>
+        <div class="gift-ribbon-horizontal"></div>
+        <div class="gift-tag">For You 🎁</div>
       </div>
+
+      <!-- The Actual Message (Initially Hidden Inside) -->
+      <div class="glass-card" id="gift-content">
+        <div class="glass-card-inner">
+          <p class="message-text" style="font-size: 1.1rem; line-height: 1.6;">
+            <strong class="gradient-text" style="font-size: 1.5rem;">Happy Birthday to my lovely sister Anjali
+              🎉🤍</strong><br /><br />
+            Anjali, nuvvu friend maatrame kaadu…<br />
+            Aa Devudu Naku echina varam...<br />
+            adi naa life lo biggest blessing.<br /><br />
+            Nee navvu naa favorite sound.<br />
+            Nee happiness naa biggest wish.<br /><br />
+            Ee kottha year nee life lo<br />
+            endless smiles, pure love, strong success, and calm peace teesukuraavali ani korukuntunna.<br /><br />
+            Nee kalalu anni nijam avvali.<br />
+            Ninnu naa friend ga pondadam naa adrushtam.<br />
+            Anjali, nuvvu naa life lo undadam aa devudu ichina gift.<br /><br />
+            <strong class="gradient-text">Happy Birthday once again 🥳💖</strong><br />
+            Eppatiki marchipoku… nuvvu naa heart lo special place lo untav 🤍
+          </p>
+          <div class="message-signature">— With all my love ❤️</div>
+        </div>
+      </div>
+
     </div>
+
+    <!-- Special Song (Nuvvu Nenu Jattu) -->
+    <audio id="special-song" preload="auto">
+      <source src="audio/nuvvu_nenu_jattu.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
   </section>
 
   <!-- ============ SECTION 6: GRAND FINALE ============ -->
@@ -209,4 +224,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
