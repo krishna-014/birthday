@@ -7,7 +7,7 @@
   'use strict';
 
   // ============ GLOBALS ============
-  let birthdayName = 'ANJALI';
+  let birthdayName = 'RUCHITHA';
 
   // ============ DOM READY ============
   document.addEventListener('DOMContentLoaded', init);
@@ -31,8 +31,8 @@
     setupCelebrateAgain();
   }
 
-  // Name is hardcoded to ANJALI — no modal needed
-  window._birthdayName = 'ANJALI';
+  // Name is hardcoded to RUCHITHA — no modal needed
+  window._birthdayName = 'RUCHITHA';
 
   // ============ GIFT BOX INTERACTION ============
   function setupGiftBox() {
